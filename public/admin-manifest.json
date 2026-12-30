@@ -1,0 +1,13 @@
+{
+  "name": "Property Admin",
+  "short_name": "Admin",
+  "description": "Standalone Property Management Admin Portal with booking alerts and occupancy controls.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a110d",
+  "theme_color": "#0a110d",
+  "categories": ["business", "travel", "productivity"],
+  "icons": []
+}
