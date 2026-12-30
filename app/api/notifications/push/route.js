@@ -61,7 +61,7 @@ export async function POST(request) {
     const saved = await savePushSubscription({
       subscription,
       deviceId: deviceId || session?.deviceId || "",
-      username: session?.username || "admin_prr",
+      username: session?.username || "admin",
       role: session?.role || "full",
     });
 

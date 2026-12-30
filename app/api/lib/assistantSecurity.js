@@ -395,7 +395,7 @@ export async function updateAiChangeRequestStatus(id, { status, reviewedBy, admi
           UPDATE prr_ai_change_requests
           SET status = ${status},
               reviewed_at = ${reviewedAt},
-              reviewed_by = ${reviewedBy || "admin_prr"},
+              reviewed_by = ${reviewedBy || "admin"},
               admin_note = ${adminNote || ""}
           WHERE id = ${id}
         `;

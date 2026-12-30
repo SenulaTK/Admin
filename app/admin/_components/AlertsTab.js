@@ -511,7 +511,7 @@ export default function AlertsTab({
                                   }}
                                 >
                                   <ShieldCheck size={13} />
-                                  <span>{t("admin.allowAdminBtn", "Allow Admin (admin_prr)")}</span>
+                                  <span>{t("admin.allowAdminBtn", "Allow Admin (admin)")}</span>
                                 </button>
                                 <button
                                   type="button"
@@ -533,7 +533,7 @@ export default function AlertsTab({
                                   }}
                                 >
                                   <Eye size={13} />
-                                  <span>{t("admin.allowViewerBtn", "Allow Viewer (viewer_prr)")}</span>
+                                  <span>{t("admin.allowViewerBtn", "Allow Viewer (viewer)")}</span>
                                 </button>
                                 <button
                                   type="button"

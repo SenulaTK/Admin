@@ -92,7 +92,7 @@ export async function getOrCreateVapidKeys() {
   return cachedVapidKeys;
 }
 
-export async function savePushSubscription({ subscription, deviceId = "", username = "admin_prr", role = "full" }) {
+export async function savePushSubscription({ subscription, deviceId = "", username = "admin", role = "full" }) {
   if (!subscription || typeof subscription.endpoint !== "string" || !subscription.endpoint.trim()) {
     throw new Error("Valid Web Push subscription object with endpoint is required.");
   }
@@ -109,7 +109,7 @@ export async function savePushSubscription({ subscription, deviceId = "", userna
         ) VALUES (
           ${endpoint},
           ${String(deviceId || "")},
-          ${String(username || "admin_prr")},
+          ${String(username || "admin")},
           ${cleanRole},
           ${JSON.stringify(subscription)}::jsonb,
           NOW(),
@@ -130,7 +130,7 @@ export async function savePushSubscription({ subscription, deviceId = "", userna
   const row = {
     endpoint,
     device_id: String(deviceId || ""),
-    username: String(username || "admin_prr"),
+    username: String(username || "admin"),
     role: cleanRole,
     subscription,
     created_at: new Date().toISOString(),
@@ -175,7 +175,7 @@ export async function listPushSubscriptions() {
         return (rows || []).map((r) => ({
           endpoint: r.endpoint,
           deviceId: r.device_id || "",
-          username: r.username || "admin_prr",
+          username: r.username || "admin",
           role: r.role || "full",
           subscription: typeof r.subscription === "string" ? JSON.parse(r.subscription) : r.subscription,
         }));
@@ -188,7 +188,7 @@ export async function listPushSubscriptions() {
   return list.map((r) => ({
     endpoint: r.endpoint,
     deviceId: r.device_id || "",
-    username: r.username || "admin_prr",
+    username: r.username || "admin",
     role: r.role || "full",
     subscription: r.subscription,
   }));

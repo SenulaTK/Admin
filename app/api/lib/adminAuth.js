@@ -7,9 +7,9 @@ import crypto from "crypto";
 
 const IS_PROD = process.env.NODE_ENV === "production" && process.env.TEST_MODE !== "true";
 
-const DEFAULT_DEV_ADMIN_PASS = "Prr#94River!Admin2026$";
-const DEFAULT_DEV_VIEW_PASS = "View#River%Guest2026!7x";
-const DEFAULT_DEV_MASTER_PASS = "Master#Prr94!Owner2026$";
+const DEFAULT_DEV_ADMIN_PASS = "Admin@1234";
+const DEFAULT_DEV_VIEW_PASS = "Viewer@1234";
+const DEFAULT_DEV_MASTER_PASS = "Master@1234";
 
 if (IS_PROD && (!process.env.ADMIN_FULL_PASSWORD || !process.env.ADMIN_SESSION_SECRET)) {
   console.warn(
@@ -20,7 +20,7 @@ if (IS_PROD && (!process.env.ADMIN_FULL_PASSWORD || !process.env.ADMIN_SESSION_S
 export const ADMIN_ACCOUNTS = {
   // Account 1: Full Access Management
   admin: {
-    username: "admin_prr",
+    username: "admin",
     password:
       process.env.ADMIN_FULL_PASSWORD ||
       (process.env.ADMIN_STRICT_ENV === "true" && IS_PROD ? "" : DEFAULT_DEV_ADMIN_PASS),
@@ -30,7 +30,7 @@ export const ADMIN_ACCOUNTS = {
   },
   // Account 2: View Only Auditor / Front Desk Staff
   viewer: {
-    username: "viewer_prr",
+    username: "viewer",
     password:
       process.env.ADMIN_VIEW_PASSWORD ||
       (process.env.ADMIN_STRICT_ENV === "true" && IS_PROD ? "" : DEFAULT_DEV_VIEW_PASS),
@@ -64,9 +64,9 @@ function getSessionSecret() {
     process.env.POSTGRES_URL ||
     process.env.VERCEL_API_TOKEN ||
     process.env.ADMIN_FULL_PASSWORD ||
-    "prr_dev_session_secret_key";
+    "starter_dev_session_secret_key";
   return crypto
-    .createHmac("sha256", "prr_session_hmac_key_v1")
+    .createHmac("sha256", "admin_session_hmac_key_v1")
     .update(envEntropy)
     .digest("hex");
 }
@@ -108,12 +108,12 @@ export function createAdminSessionToken(username, role, deviceId = "", expiresAt
   };
   const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
   const sig = crypto.createHmac("sha256", getSessionSecret()).update(encoded).digest("base64url");
-  return `prr_tok_${encoded}.${sig}`;
+  return `adm_tok_${encoded}.${sig}`;
 }
 
 export function verifyAdminSessionToken(token) {
-  if (typeof token !== "string" || !token.startsWith("prr_tok_")) return null;
-  const raw = token.slice("prr_tok_".length);
+  if (typeof token !== "string" || !token.startsWith("adm_tok_")) return null;
+  const raw = token.slice("adm_tok_".length);
   const dotIdx = raw.indexOf(".");
   if (dotIdx <= 0) return null;
   const encoded = raw.slice(0, dotIdx);
@@ -151,7 +151,7 @@ export function authenticateAdminCredentials(username, password) {
 
   // Backwards compatibility fallback only when ADMIN_PASSCODE is configured (or in non-prod)
   const legacyPasscode = process.env.ADMIN_PASSCODE || (IS_PROD ? "" : "resort2026");
-  if (legacyPasscode && safeEqual(p, legacyPasscode) && (u === "admin" || u === "admin_prr" || u === "")) {
+  if (legacyPasscode && safeEqual(p, legacyPasscode) && (u === "admin" || u === "admin" || u === "")) {
     return {
       username: ADMIN_ACCOUNTS.admin.username,
       role: "full",

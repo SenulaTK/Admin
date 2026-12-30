@@ -496,7 +496,7 @@ export default function SettingsTab({
                         <span>{t("admin.devicesTitle", "Registered Manager Hardware & Devices")}</span>
                       </h4>
                       <p style={{ color: "var(--color-text-muted)", fontSize: "0.8rem", margin: "3px 0 0 0" }}>
-                        <strong>Admin</strong> (<code>admin_prr</code>) • <strong>Viewer</strong> (<code>viewer_prr</code>)
+                        <strong>Admin</strong> (<code>admin</code>) • <strong>Viewer</strong> (<code>viewer</code>)
                       </p>
                     </div>
 
@@ -550,13 +550,13 @@ export default function SettingsTab({
                         const isCurrent = dev.device_id === clientDeviceId;
                         const isDeviceActive = dev.is_active !== false;
                         const isVisitorRole = dev.role === "visitor";
-                        const isViewerRole = !isVisitorRole && (dev.role === "viewer" || dev.username === "viewer_prr");
+                        const isViewerRole = !isVisitorRole && (dev.role === "viewer" || dev.username === "viewer");
                         const effectiveRole = isVisitorRole ? "visitor" : isViewerRole ? "viewer" : "full";
                         const effectiveAccountLabel = isVisitorRole
                           ? t("admin.roleVisitor", "Visitor (Censored)")
                           : isViewerRole
-                          ? `${t("admin.roleViewOnly", "View Only")} (viewer_prr)`
-                          : `${t("admin.roleFullAdmin", "Full Admin")} (admin_prr)`;
+                          ? `${t("admin.roleViewOnly", "View Only")} (viewer)`
+                          : `${t("admin.roleFullAdmin", "Full Admin")} (admin)`;
                         return (
                           <div
                             key={dev.device_id}
@@ -689,8 +689,8 @@ export default function SettingsTab({
                                         outline: "none",
                                       }}
                                     >
-                                      <option value="full">{t("admin.optRoleFull", "Admin (admin_prr • Full Access)")}</option>
-                                      <option value="viewer">{t("admin.optRoleViewer", "Viewer (viewer_prr • View Only)")}</option>
+                                      <option value="full">{t("admin.optRoleFull", "Admin (admin • Full Access)")}</option>
+                                      <option value="viewer">{t("admin.optRoleViewer", "Viewer (viewer • View Only)")}</option>
                                       <option value="visitor">{t("admin.optRoleVisitor", "Visitor (Censored View)")}</option>
                                     </select>
                                   </div>
@@ -1132,8 +1132,8 @@ export default function SettingsTab({
                             outline: "none",
                           }}
                         >
-                          <option value="admin_prr">{t("admin.optRoleFullAdmin", "Full Management (admin_prr)")}</option>
-                          <option value="viewer_prr">{t("admin.optRoleViewerDesk", "View Only Front Desk (viewer_prr)")}</option>
+                          <option value="admin">{t("admin.optRoleFullAdmin", "Full Management (admin)")}</option>
+                          <option value="viewer">{t("admin.optRoleViewerDesk", "View Only Front Desk (viewer)")}</option>
                           <option value="visitor">{t("admin.optRoleTempVisitor", "Temporary Visitor (Censored View)")}</option>
                         </select>
                       </div>

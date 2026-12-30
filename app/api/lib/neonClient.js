@@ -393,7 +393,7 @@ export async function initNeonSchema() {
         id VARCHAR(120) PRIMARY KEY,
         username VARCHAR(100) UNIQUE NOT NULL,
         password_hash VARCHAR(255) NOT NULL,
-        created_by VARCHAR(100) DEFAULT 'admin_prr',
+        created_by VARCHAR(100) DEFAULT 'admin',
         expires_at TIMESTAMPTZ NOT NULL,
         created_at TIMESTAMPTZ DEFAULT NOW(),
         is_revoked BOOLEAN DEFAULT false
@@ -404,7 +404,7 @@ export async function initNeonSchema() {
       CREATE TABLE IF NOT EXISTS prr_push_subscriptions (
         endpoint TEXT PRIMARY KEY,
         device_id VARCHAR(120),
-        username VARCHAR(100) DEFAULT 'admin_prr',
+        username VARCHAR(100) DEFAULT 'admin',
         role VARCHAR(50) DEFAULT 'full',
         subscription JSONB NOT NULL,
         created_at TIMESTAMPTZ DEFAULT NOW(),

@@ -97,7 +97,7 @@ export default function AdminPage() {
   const [showAddDeviceModal, setShowAddDeviceModal] = useState(false);
   const [newDevId, setNewDevId] = useState("");
   const [newDevName, setNewDevName] = useState("");
-  const [newDevUser, setNewDevUser] = useState("admin_prr");
+  const [newDevUser, setNewDevUser] = useState("admin");
   const [addingDevice, setAddingDevice] = useState(false);
 
   // Unified Availability & Bookings State
@@ -624,8 +624,8 @@ export default function AdminPage() {
                 decision === "allow_visitor"
                   ? notif.actions?.[0]?.requestedUsername || "visitor"
                   : decision === "allow_viewer"
-                  ? "viewer_prr"
-                  : "admin_prr",
+                  ? "viewer"
+                  : "admin",
               role:
                 decision === "allow_visitor"
                   ? "visitor"
@@ -659,8 +659,8 @@ export default function AdminPage() {
           : decision === "allow_visitor"
             ? `Allowed ${extractedName} as Visitor (Censored View).`
             : decision === "allow_viewer"
-              ? `Allowed ${extractedName} as Viewer (viewer_prr).`
-              : `Allowed ${extractedName} as Full Admin (admin_prr).`;
+              ? `Allowed ${extractedName} as Viewer (viewer).`
+              : `Allowed ${extractedName} as Full Admin (admin).`;
 
       setDeviceActionFeedback((prev) => ({
         ...prev,
@@ -914,7 +914,7 @@ export default function AdminPage() {
       if (typeof document !== "undefined" && document.hidden) return;
       try {
         const savedPass = getActivePass();
-        const savedUser = currentUser?.username || username || "admin_prr";
+        const savedUser = currentUser?.username || username || "admin";
 
         const res = await fetch("/api/admin-auth", {
           method: "POST",
@@ -1087,9 +1087,9 @@ export default function AdminPage() {
   const handleUpdateDeviceRole = async (dId, nextRoleOrUser) => {
     const activePass = getActivePass();
     const isVisitorRole = nextRoleOrUser === "visitor";
-    const isViewer = !isVisitorRole && (nextRoleOrUser === "viewer" || nextRoleOrUser === "viewer_prr");
+    const isViewer = !isVisitorRole && (nextRoleOrUser === "viewer" || nextRoleOrUser === "viewer");
     const targetRole = isVisitorRole ? "visitor" : isViewer ? "viewer" : "full";
-    const targetUser = isVisitorRole ? "visitor" : isViewer ? "viewer_prr" : "admin_prr";
+    const targetUser = isVisitorRole ? "visitor" : isViewer ? "viewer" : "admin";
     try {
       const res = await fetch("/api/admin-auth", {
         method: "PATCH",
@@ -1114,8 +1114,8 @@ export default function AdminPage() {
             isVisitorRole
               ? "Visitor (Censored View)"
               : isViewer
-              ? "Viewer (viewer_prr • View Only)"
-              : "Admin (admin_prr • Full Access)"
+              ? "Viewer (viewer • View Only)"
+              : "Admin (admin • Full Access)"
           }.`
         );
         setTimeout(() => setNotifSuccessMsg(""), 5000);
@@ -1143,7 +1143,7 @@ export default function AdminPage() {
     setAddingDevice(true);
     try {
       const targetRole =
-        newDevUser === "visitor" ? "visitor" : newDevUser === "viewer_prr" ? "viewer" : "full";
+        newDevUser === "visitor" ? "visitor" : newDevUser === "viewer" ? "viewer" : "full";
       const res = await fetch("/api/admin-auth", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -1152,7 +1152,7 @@ export default function AdminPage() {
           action: "authorize_new",
           deviceId: newDevId.trim(),
           deviceName: newDevName.trim() || "Approved Admin Device",
-          username: newDevUser || "admin_prr",
+          username: newDevUser || "admin",
           role: targetRole,
         }),
       });
@@ -1208,7 +1208,7 @@ export default function AdminPage() {
           visitorUsername: vUser,
           visitorPassword: vPass,
           expiresInMinutes,
-          createdBy: currentUser?.username || "admin_prr",
+          createdBy: currentUser?.username || "admin",
         }),
       });
       const data = await res.json().catch(() => ({}));

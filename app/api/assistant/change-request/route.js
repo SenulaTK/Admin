@@ -345,10 +345,10 @@ export async function POST(request) {
         : `✏️ Booking Change Request [${booking.id}] (${reqId})`;
     const alertMessage =
       requestType === "cancel"
-        ? `Guest ${currentSnapshot.firstName} requested to CANCEL booking ${booking.id} (${currentSnapshot.checkIn} → ${currentSnapshot.checkOut}). Reason: ${record.guestReason || "Not specified"}. Awaiting admin_prr approval.`
+        ? `Guest ${currentSnapshot.firstName} requested to CANCEL booking ${booking.id} (${currentSnapshot.checkIn} → ${currentSnapshot.checkOut}). Reason: ${record.guestReason || "Not specified"}. Awaiting admin approval.`
         : requestType === "uncancel"
-        ? `Guest ${currentSnapshot.firstName} requested to RESTORE (un-cancel) booking ${booking.id} (${currentSnapshot.checkIn} → ${currentSnapshot.checkOut}) as Pending. Reason: ${record.guestReason || "Not specified"}. Awaiting admin_prr approval.`
-        : `Guest ${currentSnapshot.firstName} requested changes to ${booking.id}: ${storedRequestedChanges.checkIn} → ${storedRequestedChanges.checkOut} (${storedRequestedChanges.mealPlan}, Rs. ${storedRequestedChanges.totalPrice.toLocaleString()}). Price delta: ${priceDelta >= 0 ? "+" : ""}Rs. ${priceDelta.toLocaleString()}. Awaiting admin_prr approval.`;
+        ? `Guest ${currentSnapshot.firstName} requested to RESTORE (un-cancel) booking ${booking.id} (${currentSnapshot.checkIn} → ${currentSnapshot.checkOut}) as Pending. Reason: ${record.guestReason || "Not specified"}. Awaiting admin approval.`
+        : `Guest ${currentSnapshot.firstName} requested changes to ${booking.id}: ${storedRequestedChanges.checkIn} → ${storedRequestedChanges.checkOut} (${storedRequestedChanges.mealPlan}, Rs. ${storedRequestedChanges.totalPrice.toLocaleString()}). Price delta: ${priceDelta >= 0 ? "+" : ""}Rs. ${priceDelta.toLocaleString()}. Awaiting admin approval.`;
 
     try {
       const notifId = `notif_ai_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
@@ -413,7 +413,7 @@ export async function POST(request) {
 
 /**
  * GET /api/assistant/change-request
- * Authenticated admin_prr or viewer_prr only (visitors denied).
+ * Authenticated admin or viewer only (visitors denied).
  */
 export async function GET(request) {
   const credential = extractAdminCredential(request);
@@ -430,7 +430,7 @@ export async function GET(request) {
 
 /**
  * PATCH /api/assistant/change-request
- * Authenticated admin_prr (full admin) ONLY.
+ * Authenticated admin (full admin) ONLY.
  * Approves (atomically updating prr_bookings & prr_booked_dates) or rejects a guest request.
  */
 export async function PATCH(request) {
@@ -438,13 +438,13 @@ export async function PATCH(request) {
   const credential = extractAdminCredential(request, body);
   if (!verifyFullAdminPasscode(credential)) {
     return NextResponse.json(
-      { success: false, error: "Unauthorized. Full admin (admin_prr) privileges required." },
+      { success: false, error: "Unauthorized. Full admin (admin) privileges required." },
       { status: 401 }
     );
   }
 
   const session = verifyAdminSessionToken(credential);
-  const reviewer = session?.username || "admin_prr";
+  const reviewer = session?.username || "admin";
   const { requestId, action, adminNote = "" } = body;
 
   if (!requestId || !["approve", "reject"].includes(action)) {

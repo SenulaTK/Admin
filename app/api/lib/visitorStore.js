@@ -27,7 +27,7 @@ function formatVisitorRow(row) {
   return {
     id: String(row.id),
     username: String(row.username),
-    createdBy: String(row.created_by || "admin_prr"),
+    createdBy: String(row.created_by || "admin"),
     expiresAt: expiresAtIso,
     createdAt: createdAtIso,
     isRevoked,
@@ -57,14 +57,14 @@ export async function listVisitorAccounts() {
   return list.map(formatVisitorRow);
 }
 
-export async function createVisitorAccount({ username, password, expiresInMinutes = 1440, createdBy = "admin_prr" }) {
+export async function createVisitorAccount({ username, password, expiresInMinutes = 1440, createdBy = "admin" }) {
   const cleanUser = String(username || "").trim();
   const cleanPass = String(password || "").trim();
 
   if (!/^[a-zA-Z0-9._-]{3,40}$/.test(cleanUser)) {
     throw new Error("Visitor username must be 3–40 characters (letters, numbers, ., _, -).");
   }
-  const reserved = new Set(["admin", "admin_prr", "viewer_prr"]);
+  const reserved = new Set(["admin", "admin", "viewer"]);
   if (reserved.has(cleanUser.toLowerCase())) {
     throw new Error("That username is reserved for permanent resort accounts.");
   }

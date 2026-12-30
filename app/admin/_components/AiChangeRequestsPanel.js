@@ -346,7 +346,7 @@ export default function AiChangeRequestsPanel({
                 </div>
               ) : (
                 <div style={{ fontSize: "0.75rem", color: "#93c5fd" }}>
-                  {t("admin.aiReqViewOnly", "View only — admin_prr approval required to apply or reject.")}
+                  {t("admin.aiReqViewOnly", "View only — admin approval required to apply or reject.")}
                 </div>
               )}
             </div>

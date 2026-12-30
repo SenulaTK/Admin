@@ -70,7 +70,7 @@ export default function LoginScreen({
                     setUsername(e.target.value);
                     if (authError) setAuthError("");
                   }}
-                  placeholder="e.g. admin_prr or viewer_prr"
+                  placeholder="e.g. admin or viewer"
                   style={{
                     width: "100%",
                     background: "#0c1d15",
@@ -219,7 +219,7 @@ export default function LoginScreen({
                     {t("admin.unrecognizedDeviceTitle", "Unrecognized Manager Device")}
                   </h3>
                   <p style={{ color: "var(--color-text-muted)", fontSize: "0.82rem", lineHeight: 1.5, margin: "0 0 16px 0" }}>
-                    {t("admin.unrecognizedDeviceDesc", "Security policy: Full Management (admin_prr) can only access the resort system from registered, authorized hardware.")}
+                    {t("admin.unrecognizedDeviceDesc", "Security policy: Full Management (admin) can only access the resort system from registered, authorized hardware.")}
                   </p>
 
                   <div

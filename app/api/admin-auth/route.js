@@ -228,7 +228,7 @@ export async function POST(request) {
         account = visitorAuth.account;
       }
     }
-    if (!account && typeof effectivePassword === "string" && effectivePassword.startsWith("prr_tok_")) {
+    if (!account && typeof effectivePassword === "string" && effectivePassword.startsWith("adm_tok_")) {
       const session = verifyAdminSessionToken(effectivePassword.trim());
       if (session && (!session.deviceId || session.deviceId === deviceId)) {
         account = {
@@ -291,15 +291,15 @@ export async function POST(request) {
           const assignedRole =
             existingDevice.role === "visitor"
               ? "visitor"
-              : existingDevice.role === "viewer" || existingDevice.username === "viewer_prr"
+              : existingDevice.role === "viewer" || existingDevice.username === "viewer"
               ? "viewer"
               : "full";
           const assignedUser =
             assignedRole === "visitor"
               ? existingDevice.username || "visitor"
               : assignedRole === "viewer"
-              ? "viewer_prr"
-              : "admin_prr";
+              ? "viewer"
+              : "admin";
           const isEscalating =
             (assignedRole === "visitor" && account.role !== "visitor") ||
             (assignedRole === "viewer" && account.role === "full");
@@ -424,15 +424,15 @@ export async function POST(request) {
           const assignedRole =
             existingDevice.role === "visitor"
               ? "visitor"
-              : existingDevice.role === "viewer" || existingDevice.username === "viewer_prr"
+              : existingDevice.role === "viewer" || existingDevice.username === "viewer"
               ? "viewer"
               : "full";
           const assignedUser =
             assignedRole === "visitor"
               ? existingDevice.username || "visitor"
               : assignedRole === "viewer"
-              ? "viewer_prr"
-              : "admin_prr";
+              ? "viewer"
+              : "admin";
           const isEscalating =
             (assignedRole === "visitor" && account.role !== "visitor") ||
             (assignedRole === "viewer" && account.role === "full");
@@ -691,7 +691,7 @@ export async function PATCH(request) {
           username: body.visitorUsername || username,
           password: body.visitorPassword || body.password,
           expiresInMinutes: body.expiresInMinutes,
-          createdBy: body.createdBy || "admin_prr",
+          createdBy: body.createdBy || "admin",
         });
         return NextResponse.json({ success: true, visitor });
       } catch (err) {
@@ -739,15 +739,15 @@ export async function PATCH(request) {
         const normalizedRole =
           role === "visitor"
             ? "visitor"
-            : role === "viewer" || username === "viewer_prr"
+            : role === "viewer" || username === "viewer"
             ? "viewer"
             : "full";
         const normalizedUser =
           normalizedRole === "visitor"
             ? "visitor"
             : normalizedRole === "viewer"
-            ? "viewer_prr"
-            : "admin_prr";
+            ? "viewer"
+            : "admin";
         if (targetDev.is_primary && normalizedRole !== "full") {
           return apiError(
             ErrorCodes.PRIMARY_DEVICE_PROTECTED,
@@ -778,15 +778,15 @@ export async function PATCH(request) {
         const targetRole =
           role === "visitor"
             ? "visitor"
-            : username === "viewer_prr" || role === "viewer"
+            : username === "viewer" || role === "viewer"
             ? "viewer"
             : "full";
         const targetUser =
           targetRole === "visitor"
             ? username || "visitor"
             : targetRole === "viewer"
-            ? "viewer_prr"
-            : "admin_prr";
+            ? "viewer"
+            : "admin";
         const newDev = {
           device_id: cleanId,
           device_name: cleanName,
@@ -814,7 +814,7 @@ export async function PATCH(request) {
         const blockedDev = {
           device_id: cleanId,
           device_name: String(deviceName || existing?.device_name || "Blocked Device").trim(),
-          username: existing?.username || "viewer_prr",
+          username: existing?.username || "viewer",
           role: existing?.role || "viewer",
           registered_at: existing?.registered_at || nowIso,
           last_seen: nowIso,
@@ -867,15 +867,15 @@ export async function PATCH(request) {
       const normalizedRole =
         role === "visitor"
           ? "visitor"
-          : role === "viewer" || username === "viewer_prr"
+          : role === "viewer" || username === "viewer"
           ? "viewer"
           : "full";
       const normalizedUser =
         normalizedRole === "visitor"
           ? "visitor"
           : normalizedRole === "viewer"
-          ? "viewer_prr"
-          : "admin_prr";
+          ? "viewer"
+          : "admin";
       if (devRows?.[0]?.is_primary && normalizedRole !== "full") {
         return apiError(
           ErrorCodes.PRIMARY_DEVICE_PROTECTED,
@@ -906,15 +906,15 @@ export async function PATCH(request) {
       const targetRole =
         role === "visitor"
           ? "visitor"
-          : username === "viewer_prr" || role === "viewer"
+          : username === "viewer" || role === "viewer"
           ? "viewer"
           : "full";
       const targetUser =
         targetRole === "visitor"
           ? username || "visitor"
           : targetRole === "viewer"
-          ? "viewer_prr"
-          : "admin_prr";
+          ? "viewer"
+          : "admin";
 
       await sql`
         INSERT INTO prr_authorized_devices (
@@ -970,7 +970,7 @@ export async function PATCH(request) {
         ) VALUES (
           ${cleanId},
           ${cleanName},
-          'viewer_prr',
+          'viewer',
           'viewer',
           NOW(),
           NOW(),
