@@ -21,29 +21,32 @@ import {
   ExternalLink,
   Calculator,
   Calendar,
+  UtensilsCrossed,
 } from "lucide-react";
 import LanguageDropdown from "../../components/LanguageDropdown";
 import MiniReferenceCalendar from "./MiniReferenceCalendar";
 import { useLanguage } from "../../context/LanguageContext";
 
 const NAV_ITEMS = [
+  { id: "urban_eats", labelKey: "admin.navUrbanEats", fallback: "Urban Eats Hub", shortKey: "admin.navUrbanEatsShort", shortFallback: "Hub", icon: UtensilsCrossed },
   { id: "command", labelKey: "admin.navCommand", fallback: "Command Center", shortKey: "admin.navCommandShort", shortFallback: "Home", icon: LayoutDashboard },
-  { id: "matrix", labelKey: "admin.navMatrix", fallback: "Tape Chart", shortKey: "admin.navMatrixShort", shortFallback: "Chart", icon: CalendarRange },
-  { id: "bookings", labelKey: "admin.navBookings", fallback: "Bookings", shortKey: "admin.navBookingsShort", shortFallback: "Bookings", icon: Bed },
+  { id: "matrix", labelKey: "admin.navMatrix", fallback: "Crew Schedule", shortKey: "admin.navMatrixShort", shortFallback: "Schedule", icon: CalendarRange },
+  { id: "bookings", labelKey: "admin.navBookings", fallback: "Events & Orders", shortKey: "admin.navBookingsShort", shortFallback: "Events", icon: Bed },
   { id: "alerts", labelKey: "admin.navAlerts", fallback: "Live Inbox", shortKey: "admin.navAlertsShort", shortFallback: "Inbox", icon: Bell },
-  { id: "dashboard", labelKey: "admin.navDashboard", fallback: "Analytics", shortKey: "admin.navDashboardShort", shortFallback: "Analytics", icon: TrendingUp },
-  { id: "bulk", labelKey: "admin.navBulk", fallback: "Blocks & Rates", shortKey: "admin.navBulkShort", shortFallback: "Blocks", icon: Lock, fullAdminOnly: true },
+  { id: "dashboard", labelKey: "admin.navDashboard", fallback: "Revenue Analytics", shortKey: "admin.navDashboardShort", shortFallback: "Analytics", icon: TrendingUp },
+  { id: "bulk", labelKey: "admin.navBulk", fallback: "Blackouts & Shifts", shortKey: "admin.navBulkShort", shortFallback: "Blocks", icon: Lock, fullAdminOnly: true },
   { id: "settings", labelKey: "admin.navSettings", fallback: "Settings", shortKey: "admin.navSettingsShort", shortFallback: "Settings", icon: Settings },
 ];
 
 const TITLES = {
-  command: { titleKey: "admin.titleCommand", titleFallback: "Command Center", subKey: "admin.subCommand", subFallback: "Today's operations, live cabana status & pending approvals" },
-  matrix: { titleKey: "admin.titleMatrix", titleFallback: "Cabana Tape Chart", subKey: "admin.subMatrix", subFallback: "Visual reservation timeline — click any booking to adjust or empty cell to book/lock" },
-  bookings: { titleKey: "admin.titleBookings", titleFallback: "Reservations", subKey: "admin.subBookings", subFallback: "Search, filter, confirm, adjust & dispatch guest stay guides" },
-  alerts: { titleKey: "admin.titleAlerts", titleFallback: "Live Inbox", subKey: "admin.subAlerts", subFallback: "Real-time website inquiries, confirmations & device authorization alerts" },
-  dashboard: { titleKey: "admin.titleDashboard", titleFallback: "Revenue & Yield Analytics", subKey: "admin.subDashboard", subFallback: "RevPAR, 60-day pace forecast, weekday vs. weekend yield & CSV export" },
-  bulk: { titleKey: "admin.titleBulk", titleFallback: "Blocks & Inventory", subKey: "admin.subBulk", subFallback: "Bulk lock or free cabana date ranges across the resort" },
-  settings: { titleKey: "admin.titleSettings", titleFallback: "Website & Account Settings", subKey: "admin.subSettings", subFallback: "Pricing rates, seasonal themes, announcement banner & authorized devices" },
+  urban_eats: { titleKey: "admin.titleUrbanEats", titleFallback: "Urban Eats Hub", subKey: "admin.subUrbanEats", subFallback: "LKR catering quote builder, kitchen portion run sheet & Grab N Go menu/pickup queue" },
+  command: { titleKey: "admin.titleCommand", titleFallback: "Command Center", subKey: "admin.subCommand", subFallback: "Today's catering events, crew status & pending approvals" },
+  matrix: { titleKey: "admin.titleMatrix", titleFallback: "Crew & Event Schedule", subKey: "admin.subMatrix", subFallback: "Visual timeline across catering crews, Grab N Go & Urban Life add-ons" },
+  bookings: { titleKey: "admin.titleBookings", titleFallback: "Events & Orders", subKey: "admin.subBookings", subFallback: "Search, filter, confirm catering bookings & dispatch WhatsApp updates" },
+  alerts: { titleKey: "admin.titleAlerts", titleFallback: "Live Inbox", subKey: "admin.subAlerts", subFallback: "Real-time catering inquiries, urgent funeral/short-notice alerts & device approvals" },
+  dashboard: { titleKey: "admin.titleDashboard", titleFallback: "Revenue & Sales Analytics", subKey: "admin.subDashboard", subFallback: "LKR revenue trends, pace forecast, exportable CSV reports" },
+  bulk: { titleKey: "admin.titleBulk", titleFallback: "Date Blackouts & Inventory", subKey: "admin.subBulk", subFallback: "Block fully booked catering dates across crews" },
+  settings: { titleKey: "admin.titleSettings", titleFallback: "Outlets & Account Settings", subKey: "admin.subSettings", subFallback: "Rates, seasonal themes, announcement banner & authorized devices" },
 };
 
 export default function AdminShell({
@@ -79,18 +82,18 @@ export default function AdminShell({
     if (isVisitor && (item.id === "alerts" || item.id === "settings")) return false;
     return true;
   });
-  const currentMeta = TITLES[activeTab] || TITLES.command;
+  const currentMeta = TITLES[activeTab] || TITLES.urban_eats;
 
   return (
     <div className={`pms-shell ${collapsed ? "pms-shell--collapsed" : ""}`}>
       {/* Desktop Persistent Sidebar */}
       <aside className="pms-sidebar" aria-label="Admin navigation">
         <div className="pms-brand">
-          <div className="pms-brand-mark" aria-hidden="true">PH</div>
+          <div className="pms-brand-mark" aria-hidden="true">UE</div>
           {!collapsed && (
             <div className="pms-brand-copy">
-              <div className="pms-brand-title">Property</div>
-              <div className="pms-brand-sub">{t("admin.resortPms", "Resort PMS")}</div>
+              <div className="pms-brand-title">Urban Eats</div>
+              <div className="pms-brand-sub">{t("admin.resortPms", "Catering & Grab N Go")}</div>
             </div>
           )}
           <button

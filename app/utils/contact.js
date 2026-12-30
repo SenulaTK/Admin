@@ -1,15 +1,15 @@
 import { RESORT_DATA } from "../data/resortData";
 
-const DEFAULT_PROPERTY_WHATSAPP = "15550100000";
+const DEFAULT_URBAN_EATS_WHATSAPP = "94742841842";
 
 /**
- * Strips non-digit characters from a phone number, falling back to the
- * property's configured WhatsApp contact number when the input is empty.
+ * Strips non-digit characters from a phone number, falling back to Urban Eats HQ's
+ * configured WhatsApp contact number when the input is empty.
  */
-export function normalizePhoneDigits(phone, fallback = RESORT_DATA.contact?.whatsappNumber || DEFAULT_PROPERTY_WHATSAPP) {
+export function normalizePhoneDigits(phone, fallback = RESORT_DATA.contact?.whatsappNumber || DEFAULT_URBAN_EATS_WHATSAPP) {
   const candidate = String(phone || "").replace(/\D/g, "");
   if (candidate) return candidate;
-  return String(fallback || DEFAULT_PROPERTY_WHATSAPP).replace(/\D/g, "");
+  return String(fallback || DEFAULT_URBAN_EATS_WHATSAPP).replace(/\D/g, "");
 }
 
 /**

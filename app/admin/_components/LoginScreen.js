@@ -51,10 +51,10 @@ export default function LoginScreen({
             </div>
 
             <h2 style={{ fontSize: "1.4rem", color: "#fff", marginBottom: "0.4rem", fontWeight: 600 }}>
-              {t("admin.loginTitle", "Staff & Management Login")}
+              {t("admin.loginTitle", "Urban Eats Staff Login")}
             </h2>
             <p style={{ color: "var(--color-text-muted)", fontSize: "0.85rem", marginBottom: "1.6rem" }}>
-              {t("admin.loginDesc", "Please enter your authorized username and password to access the resort command center.")}
+              {t("admin.loginDesc", "Sign in to manage Urban Eats catering events, kitchen run sheets, and Grab N Go orders.")}
             </p>
 
             <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

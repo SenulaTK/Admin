@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Property Admin",
+  title: "Urban Eats Admin • Catering & Grab N Go",
   manifest: "/admin-manifest.json",
   robots: {
     index: false,
@@ -8,7 +8,7 @@ export const metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Property Admin",
+    title: "Urban Eats Admin",
   },
 };
 

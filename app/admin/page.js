@@ -55,6 +55,7 @@ import "./admin.css";
 import { ShieldCheck, Bell, Eye } from "lucide-react";
 
 const CommandPalette = dynamic(() => import("./_components/CommandPalette"), { ssr: false });
+const UrbanEatsPanel = dynamic(() => import("./_components/UrbanEatsPanel"), { ssr: false });
 const CommandCenter = dynamic(() => import("./_components/CommandCenter"), { ssr: false });
 const TapeChart = dynamic(() => import("./_components/TapeChart"), { ssr: false });
 const AlertsTab = dynamic(() => import("./_components/AlertsTab"), { ssr: false });
@@ -82,7 +83,7 @@ export default function AdminPage() {
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [currentUser, setCurrentUser] = useState(null); // { username: string, role: "full" | "viewer", label: string }
-  const [activeTab, setActiveTab] = useState("command"); // "command" | "matrix" | "bookings" | "alerts" | "dashboard" | "bulk" | "settings"
+  const [activeTab, setActiveTab] = useState("urban_eats"); // "urban_eats" | "command" | "matrix" | "bookings" | "alerts" | "dashboard" | "bulk" | "settings"
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [notifErrorMsg, setNotifErrorMsg] = useState("");
 
@@ -2813,7 +2814,7 @@ export default function AdminPage() {
   // Reflect unread count in the browser tab title
   useEffect(() => {
     if (typeof document === "undefined") return;
-    const base = "Admin • Your Property";
+    const base = "Admin • Urban Eats (Pvt) Ltd";
     document.title = isAuthenticated && unreadNotifCount > 0 ? `(${unreadNotifCount}) ${base}` : base;
   }, [unreadNotifCount, isAuthenticated]);
 
@@ -3065,7 +3066,7 @@ export default function AdminPage() {
                 }}
               >
                 <ShieldCheck size={16} />
-                <span>{t("admin.portalBadge", "Owner & Management Portal")}</span>
+                <span>{t("admin.portalBadge", "Urban Eats Operations & Catering Portal")}</span>
               </div>
               <h1 className="font-serif" style={{ fontSize: "2.4rem", color: "#fff", marginBottom: "0.5rem" }}>
                 {t("admin.portalTitle", "Unified Booking & Inventory Command Center")}
@@ -3200,6 +3201,9 @@ export default function AdminPage() {
                 {notifErrorMsg}
               </div>
             )}
+
+            {/* URBAN EATS HUB: Catering Quote, Run Sheet & Grab N Go */}
+            {activeTab === "urban_eats" && <UrbanEatsPanel />}
 
             {/* COMMAND CENTER: Today's Operations Cockpit */}
             {activeTab === "command" && (

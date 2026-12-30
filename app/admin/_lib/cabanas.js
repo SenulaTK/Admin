@@ -4,21 +4,21 @@
  */
 
 export const CABANA_NAMES = {
-  1: "Cabana 1 (Double Cabana)",
-  2: "Cabana 2 (Double Cabana)",
-  3: "Cabana 3 (Double Cabana)",
-  4: "Cabana 4 (Double Cabana)",
-  5: "Cabana 5 (Quadruple Cabana)",
-  6: "Cabana 6 (Family Cabana)",
+  1: "Crew A (Wedding / Full Buffet)",
+  2: "Crew B (Corporate & Tea Tables)",
+  3: "Crew C (Dane / Alms-Giving)",
+  4: "Crew D (Urgent / Funeral)",
+  5: "Grab N Go (Lunch & Dinner)",
+  6: "Urban Life (Cakes & Gifts)",
 };
 
 export const CABANA_SHORT_TYPES = {
-  1: "Cabana 1 • Double (1-3p)",
-  2: "Cabana 2 • Double (1-3p)",
-  3: "Cabana 3 • Double (1-3p)",
-  4: "Cabana 4 • Double (1-3p)",
-  5: "Cabana 5 • Quad (3-4p)",
-  6: "Cabana 6 • Family (4-6p)",
+  1: "Crew A • Full Event",
+  2: "Crew B • Corporate/Tea",
+  3: "Crew C • Dane/Cultural",
+  4: "Crew D • Urgent/Funeral",
+  5: "Grab N Go • Takeout",
+  6: "Urban Life • Add-ons",
 };
 
 export const ALL_CABANA_IDS = [1, 2, 3, 4, 5, 6];

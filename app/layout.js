@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Property Admin Starter",
-  description: "Standalone unbranded admin dashboard starter.",
+  title: "Urban Eats (Pvt) Ltd • Admin Portal",
+  description: "Operations, Catering & Grab N Go Management Portal for Urban Eats (Pvt) Ltd.",
 };
 
 export default function RootLayout({ children }) {

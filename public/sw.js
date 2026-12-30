@@ -1,5 +1,5 @@
-// Property Admin Service Worker
-// Receives real-time Web Push alerts on supported browsers and PWAs.
+// Urban Eats (Pvt) Ltd Admin Service Worker
+// Receives real-time Web Push alerts for catering inquiries & Grab N Go orders.
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -11,10 +11,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("push", (event) => {
   let payload = {
-    title: "Property Admin Alert",
-    body: "New booking notification received.",
+    title: "🍽️ Urban Eats Admin Alert",
+    body: "New catering inquiry or order received.",
     url: "/admin",
-    tag: "admin-booking-alert",
+    tag: "urban-eats-alert",
   };
 
   if (event.data) {
@@ -28,7 +28,7 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body: payload.body || "",
-    tag: payload.tag || `admin-alert-${Date.now()}`,
+    tag: payload.tag || `ue-alert-${Date.now()}`,
     renotify: true,
     requireInteraction: true,
     vibrate: [250, 120, 250, 120, 400],
